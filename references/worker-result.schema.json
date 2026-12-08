@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "outcome": { "type": "string", "enum": ["succeeded", "failed"] },
+    "commits": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string" },
+    "claims": {
+      "type": "array",
+      "description": "Each factual claim the change relies on, with where to check it (file:line or command).",
+      "items": {
+        "type": "object",
+        "properties": { "claim": { "type": "string" }, "evidence": { "type": "string" } },
+        "required": ["claim", "evidence"]
+      }
+    },
+    "failed_reason": { "type": "string" }
+  },
+  "required": ["outcome", "commits", "summary", "claims"]
+}
